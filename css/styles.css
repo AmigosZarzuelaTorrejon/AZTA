@@ -885,3 +885,27 @@ h2 {
     max-height: 64px;
   }
 }
+.home-hero {
+  max-width: none;
+  padding-right: 180px;
+}
+
+.home-hero .hero-watermark {
+  top: 0;
+  left: auto;
+  right: 0;
+  width: 150px;
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .home-hero {
+    padding-right: 85px;
+  }
+
+  .home-hero .hero-watermark {
+    top: 0;
+    right: 0;
+    width: 75px;
+  }
+}
