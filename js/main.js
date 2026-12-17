@@ -79,11 +79,16 @@ function initVideoCarousel() {
 
   if (!frame || !previous || !next || !current || !carousel) return;
 
+  if (!HOME_VIDEOS.length) {
+    carousel.hidden = true;
+    return;
+  }
+
   let index = 0;
 
   function renderVideo() {
     frame.src = `https://www.youtube.com/embed/${HOME_VIDEOS[index]}`;
-    current.textContent = String(index + 1);
+    current.textContent = `${index + 1} / ${HOME_VIDEOS.length}`;
   }
 
   function showPreviousVideo() {
@@ -96,6 +101,7 @@ function initVideoCarousel() {
     renderVideo();
   }
 
+  renderVideo();
   previous.addEventListener("click", showPreviousVideo);
   next.addEventListener("click", showNextVideo);
 
